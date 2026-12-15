@@ -135,8 +135,8 @@ impl Image for CerbosContainer {
         &self.image_name
     }
 
-    fn tag(&self) -> &str {
-        &self.image_tag
+    fn image_selection(&self) -> testcontainers::core::ImageSelection {
+        testcontainers::core::ImageSelection::Tag(self.image_tag.clone())
     }
 
     fn expose_ports(&self) -> &[ContainerPort] {
